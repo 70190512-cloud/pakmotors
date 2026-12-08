@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoBazaar - Buy & Sell Cars in Pakistan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f2f3f3;
+      color: #333;
+    }
+
+    /* Navigation */
+    header {
+      background-color: #012d6a;
+      color: white;
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: #e62e2d;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #cbd5e1;
+    }
+
+    .btn-post {
+      background-color: #e62e2d;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .btn-post:hover {
+      background-color: #c82322;
+      color: white;
+    }
+
+    /* Hero & Search Section */
+    .hero {
+      background: linear-gradient(180deg, #012d6a 0%, #0a4a9e 100%);
+      color: white;
+      text-align: center;
+      padding: 50px 5% 70px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #dbeafe;
+      margin-bottom: 25px;
+    }
+
+    .search-bar {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      padding: 10px;
+      border-radius: 6px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .search-bar input,
+    .search-bar select {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .search-bar button {
+      background-color: #3eb549;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .search-bar button:hover {
+      background-color: #339c3d;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 1150px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #012d6a;
+      border-left: 4px solid #e62e2d;
+      padding-left: 10px;
+    }
+
+    /* Car Grid */
+    .car-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .car-card {
+      background: white;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s;
+    }
+
+    .car-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .car-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background-color: #e2e8f0;
+    }
+
+    .car-details {
+      padding: 15px;
+    }
+
+    .car-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #012d6a;
+      margin-bottom: 6px;
+    }
+
+    .car-price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #3eb549;
+      margin-bottom: 8px;
+    }
+
+    .car-meta {
+      font-size: 13px;
+      color: #666;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #eee;
+      padding-top: 8px;
+    }
+
+    footer {
+      background-color: #23292f;
+      color: #aaa;
+      text-align: center;
+      padding: 25px 5%;
+      margin-top: 60px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Auto<span>Bazaar</span></div>
+    <nav>
+      <a href="#">Used Cars</a>
+      <a href="#">New Cars</a>
+      <a href="#">Bikes</a>
+      <a href="#">Auto Store</a>
+      <a href="#" class="btn-post">Post an Ad</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Find Used Cars in Pakistan</h1>
+    <p>Browse verified listings from Lahore, Karachi, Islamabad, and more.</p>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Car Make or Model (e.g. Civic, Alto)" />
+      <select id="cityFilter">
+        <option value="all">All Cities</option>
+        <option value="Lahore">Lahore</option>
+        <option value="Karachi">Karachi</option>
+        <option value="Islamabad">Islamabad</option>
+      </select>
+      <button onclick="filterCars()">Search</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title">Featured Used Cars</h2>
+    <div class="car-grid" id="carGrid">
+      <!-- Cars are loaded here by JavaScript -->
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 AutoBazaar. Hosted on GitHub Pages.</p>
+  </footer>
+
+  <script>
+    const cars = [
+      {
+        title: "Honda Civic Oriel 1.8",
+        price: "PKR 58.5 lacs",
+        city: "Lahore",
+        year: 2021,
+        mileage: "42,000 km",
+        img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        title: "Toyota Corolla Altis 1.6",
+        price: "PKR 52.0 lacs",
+        city: "Islamabad",
+        year: 2020,
+        mileage: "55,000 km",
+        img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        title: "Suzuki Alto VXL AGS",
+        price: "PKR 27.5 lacs",
+        city: "Karachi",
+        year: 2023,
+        mileage: "18,000 km",
+        img: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        title: "KIA Sportage AWD",
+        price: "PKR 76.0 lacs",
+        city: "Lahore",
+        year: 2022,
+        mileage: "31,000 km",
+        img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    function displayCars(carList) {
+      const grid = document.getElementById("carGrid");
+      grid.innerHTML = "";
+
+      if (carList.length === 0) {
+        grid.innerHTML = "<p>No cars found matching your search.</p>";
+        return;
+      }
+
+      carList.forEach(car => {
+        grid.innerHTML += `
+          <div class="car-card">
+            <img src="${car.img}" alt="${car.title}" class="car-img" />
+            <div class="car-details">
+              <div class="car-title">${car.title}</div>
+              <div class="car-price">${car.price}</div>
+              <div class="car-meta">
+                <span>${car.city}</span>
+                <span>${car.year} • ${car.mileage}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterCars() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const city = document.getElementById("cityFilter").value;
+
+      const filtered = cars.filter(car => {
+        const matchesTitle = car.title.toLowerCase().includes(query);
+        const matchesCity = city === "all" || car.city === city;
+        return matchesTitle && matchesCity;
+      });
+
+      displayCars(filtered);
+    }
+
+    // Load all cars on page start
+    displayCars(cars);
+  </script>
+</body>
+</html>
